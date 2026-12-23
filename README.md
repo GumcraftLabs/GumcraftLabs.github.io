@@ -2,6 +2,8 @@
 
 Sitio y portafolio de Gumcraft Labs: **Apps simples para tu día.**
 
+En línea: https://gumcraftlabs.github.io/
+
 Hecho con [Astro](https://astro.build), sin frameworks de UI ni CSS externos. Los colores, fuentes, espacios y radios vienen de los tokens de marca en `src/styles/tokens.css`.
 
 ## Requisitos
@@ -41,7 +43,11 @@ src/
 2. Agrega una entrada en `src/data/apps.ts`. Su página en `/apps/<slug>/` se crea sola.
 3. Cuando esté en Google Play, completa `playUrl`: aparece el botón «Descargar en Google Play».
 
+## Publicación
+
+Cada push a `main` se publica solo en GitHub Pages (`.github/workflows/deploy.yml`). Las rutas internas pasan por `url()` de `src/lib/url.ts`, así que el sitio funciona igual si cambia la ruta base.
+
 ## Pendiente
 
 - Correo de contacto: completar `email` en `src/data/site.ts`.
-- Dominio y hosting: ajustar `site` en `astro.config.mjs`.
+- Dominio propio (opcional): agregar `public/CNAME` y ajustar `site` en `astro.config.mjs`.

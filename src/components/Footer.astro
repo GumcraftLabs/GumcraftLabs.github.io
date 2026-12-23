@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
@@ -6,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container row">
     <div class="who">
-      <img src="/brand/gumcraft-mark.svg" alt="" width="32" height="32" />
+      <img src={url('/brand/gumcraft-mark.svg')} alt="" width="32" height="32" />
       <p>© {year} {site.name}. Hecho con curiosidad.</p>
     </div>
     <a href={site.github} rel="noopener">GitHub</a>

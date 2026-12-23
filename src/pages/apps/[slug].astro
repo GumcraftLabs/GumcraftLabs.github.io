@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import { apps, type App } from '../../data/apps';
 
@@ -12,9 +13,9 @@ const { app } = Astro.props as { app: App };
 <Base title={app.name} description={app.summary}>
   <section class="section">
     <div class="container layout">
-      <a class="back" href="/#apps">Todas las apps</a>
+      <a class="back" href={url('/#apps')}>Todas las apps</a>
       <header class="head">
-        <img class="app-icon" src={app.icon} alt="" width="112" height="112" />
+        <img class="app-icon" src={url(app.icon)} alt="" width="112" height="112" />
         <div class="head-copy">
           <p class="label">{app.platforms.join(' · ')}</p>
           <h1 class="display">{app.name}</h1>

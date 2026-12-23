@@ -1,15 +1,16 @@
 ---
+import { url } from '../lib/url';
 const links = [
-  { href: '/#apps', label: 'Apps' },
-  { href: '/#como-trabajamos', label: 'Cómo trabajamos' },
-  { href: '/#contacto', label: 'Contacto' },
+  { href: url('/#apps'), label: 'Apps' },
+  { href: url('/#como-trabajamos'), label: 'Cómo trabajamos' },
+  { href: url('/#contacto'), label: 'Contacto' },
 ];
 ---
 
 <header class="header">
   <div class="container bar">
-    <a href="/" class="brand" aria-label="Gumcraft Labs, inicio">
-      <img src="/brand/gumcraft-labs-lockup.svg" alt="Gumcraft Labs" width="168" height="44" />
+    <a href={url('/')} class="brand" aria-label="Gumcraft Labs, inicio">
+      <img src={url('/brand/gumcraft-labs-lockup.svg')} alt="Gumcraft Labs" width="168" height="44" />
     </a>
     <nav aria-label="Principal">
       <ul>

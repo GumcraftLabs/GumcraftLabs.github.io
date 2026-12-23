@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import type { App } from '../data/apps';
 interface Props {
   app: App;
@@ -7,11 +8,11 @@ const { app } = Astro.props;
 ---
 
 <article class="card">
-  <img class="app-icon" src={app.icon} alt="" width="72" height="72" loading="lazy" />
+  <img class="app-icon" src={url(app.icon)} alt="" width="72" height="72" loading="lazy" />
   <div class="body">
     <p class="label">{app.platforms.join(' · ')}</p>
     <h3 class="subtitle name">
-      <a href={`/apps/${app.slug}/`}>{app.name}</a>
+      <a href={url(`/apps/${app.slug}/`)}>{app.name}</a>
     </h3>
     <p class="summary">{app.summary}</p>
     <p class="note">por Gumcraft Labs</p>
