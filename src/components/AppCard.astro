@@ -1,0 +1,87 @@
+---
+import type { App } from '../data/apps';
+interface Props {
+  app: App;
+}
+const { app } = Astro.props;
+---
+
+<article class="card">
+  <img class="app-icon" src={app.icon} alt="" width="72" height="72" loading="lazy" />
+  <div class="body">
+    <p class="label">{app.platforms.join(' · ')}</p>
+    <h3 class="subtitle name">
+      <a href={`/apps/${app.slug}/`}>{app.name}</a>
+    </h3>
+    <p class="summary">{app.summary}</p>
+    <p class="note">por Gumcraft Labs</p>
+  </div>
+  <span class="icon go" aria-hidden="true">arrow_forward</span>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-6);
+    align-items: start;
+    padding: var(--space-6);
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--bubblegum);
+    transform: translateY(-2px);
+  }
+  .card:focus-within {
+    border-color: var(--bubblegum-strong);
+  }
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+  .body {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .name {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .name a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* Toda la tarjeta es clicable */
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+  }
+  .name a:focus-visible {
+    outline: none;
+  }
+  .name a:focus-visible::after {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  .summary {
+    color: var(--ink-muted);
+  }
+  .go {
+    color: var(--ink-muted);
+    align-self: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container row">
+    <div class="who">
+      <img src="/brand/gumcraft-mark.svg" alt="" width="32" height="32" />
+      <p>© {year} {site.name}. Hecho con curiosidad.</p>
+    </div>
+    <a href={site.github} rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: var(--space-10) 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

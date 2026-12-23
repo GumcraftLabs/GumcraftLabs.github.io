@@ -1,0 +1,87 @@
+---
+const links = [
+  { href: '/#apps', label: 'Apps' },
+  { href: '/#como-trabajamos', label: 'Cómo trabajamos' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+---
+
+<header class="header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Gumcraft Labs, inicio">
+      <img src="/brand/gumcraft-labs-lockup.svg" alt="Gumcraft Labs" width="168" height="44" />
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 72px;
+  }
+  .brand {
+    display: block;
+    padding: var(--space-2) 0;
+  }
+  .brand img {
+    width: 168px;
+    height: auto;
+  }
+  ul {
+    display: flex;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  nav a:hover {
+    background: var(--bubblegum-soft);
+  }
+  @media (max-width: 640px) {
+    .bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding-top: var(--space-2);
+    }
+    .brand img {
+      width: 140px;
+    }
+    nav {
+      margin: 0 calc(var(--space-4) * -1);
+    }
+    nav a {
+      padding: 0 var(--space-4);
+      font-size: 15px;
+    }
+    ul {
+      gap: 0;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+/* Gumcraft Labs: variables de marca. Claro por defecto; oscuro con prefers-color-scheme o [data-theme="dark"]. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap");
+:root {
+  --surface: #FFF8F3; --surface-raised: #FFFFFF; --ink: #1F1A24; --ink-muted: #6E6675; --line: #ECE3EA;
+  --bubblegum: #FF5C9E; --on-bubblegum: #1F1A24; --bubblegum-strong: #D12A6E; --bubblegum-soft: #FFE3EF;
+  --mint: #3DDC97; --mint-strong: #0A7F55; --mint-soft: #DDF8EC;
+  --danger: #B42318; --danger-soft: #FFE9E6; --focus-ring: #D12A6E;
+  --font-display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-4: 16px; --space-6: 24px; --space-10: 40px;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 28px; --radius-pill: 999px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --surface: #16131A; --surface-raised: #221E27; --ink: #F6EEF3; --ink-muted: #A99FB0; --line: #3A3340;
+  --bubblegum: #FF6FAA; --on-bubblegum: #16131A; --bubblegum-strong: #FF8FBE; --bubblegum-soft: #3A1F2E;
+  --mint: #4BE3A2; --mint-strong: #4BE3A2; --mint-soft: #173328;
+  --danger: #FF8A7A; --danger-soft: #3B1A17; --focus-ring: #FF8FBE;
+} }
+[data-theme="dark"] {
+  --surface: #16131A; --surface-raised: #221E27; --ink: #F6EEF3; --ink-muted: #A99FB0; --line: #3A3340;
+  --bubblegum: #FF6FAA; --on-bubblegum: #16131A; --bubblegum-strong: #FF8FBE; --bubblegum-soft: #3A1F2E;
+  --mint: #4BE3A2; --mint-strong: #4BE3A2; --mint-soft: #173328;
+  --danger: #FF8A7A; --danger-soft: #3B1A17; --focus-ring: #FF8FBE;
+}

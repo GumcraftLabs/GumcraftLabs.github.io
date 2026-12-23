@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import { apps } from '../data/apps';
+import { site } from '../data/site';
+
+const principles = [
+  {
+    title: 'Una pantalla, una tarea.',
+    text: 'Cada pantalla hace una cosa. Sabes dónde estás y qué sigue.',
+  },
+  {
+    title: 'Empiezas de inmediato.',
+    text: 'Sin registros de más ni tutoriales eternos. Abres la app y la usas.',
+  },
+  {
+    title: 'Pedimos solo lo necesario.',
+    text: 'Nada de permisos de sobra, suscripciones disfrazadas ni botones de cerrar escondidos.',
+  },
+  {
+    title: 'Hecho para durar.',
+    text: 'Detrás de cada botón simple hay decisiones pensadas con calma.',
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="label">Gumcraft Labs</p>
+        <h1 class="display">{site.tagline}</h1>
+        <p class="lead">
+          Hacemos apps que resuelven una cosa bien y funcionan al primer intento. Sin registros
+          eternos ni menús laberínticos.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#apps">Ver las apps</a>
+          <a class="btn btn-secondary" href="#como-trabajamos">Cómo trabajamos</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="bubble">
+          <circle cx="200" cy="210" r="170" fill="var(--bubblegum)"></circle>
+          <path
+            d="M104 165 A106 106 0 0 1 166 109"
+            fill="none"
+            stroke="#FFF8F3"
+            stroke-width="22"
+            stroke-linecap="round"></path>
+        </svg>
+        <span class="pill"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section apps" id="apps">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">Apps</p>
+        <h2 class="title">Una app, una tarea.</h2>
+        <p class="lead">Cada app lleva un nombre simple y hace lo que promete.</p>
+      </div>
+      <div class="grid">
+        {apps.map((app) => <AppCard app={app} />)}
+        <div class="next">
+          <p class="label">Próximamente</p>
+          <p class="subtitle">Lo próximo se está armando.</p>
+          <p class="note">Primero en Android; después, web y escritorio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="como-trabajamos">
+    <div class="container">
+      <div class="section-head">
+        <p class="label">Cómo trabajamos</p>
+        <h2 class="title">{site.idea}</h2>
+      </div>
+      <ul class="principles">
+        {
+          principles.map((p) => (
+            <li>
+              <span class="icon check" aria-hidden="true">
+                check
+              </span>
+              <div>
+                <h3 class="subtitle">{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="contact">
+        <div class="contact-copy">
+          <p class="label">Contacto</p>
+          <h2 class="title">¿Una idea o un problema que una app podría resolver?</h2>
+          <p class="lead">Cuéntanos. Leemos todo.</p>
+        </div>
+        <div class="actions">
+          {
+            site.email && (
+              <a class="btn btn-dark" href={`mailto:${site.email}`}>
+                <span class="icon" aria-hidden="true">mail</span>
+                Escribir un correo
+              </a>
+            )
+          }
+          <a class={site.email ? 'btn btn-secondary' : 'btn btn-dark'} href={site.github} rel="noopener">
+            <span class="icon" aria-hidden="true">code</span>
+            Ver en GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    overflow: hidden;
+    padding: 80px 0 96px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: var(--space-10);
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--space-6);
+    max-width: 600px;
+  }
+  .hero-copy .lead {
+    max-width: 480px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+  .hero-art {
+    position: relative;
+    justify-self: end;
+    width: min(460px, 100%);
+  }
+  .bubble {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .pill {
+    position: absolute;
+    left: -6%;
+    bottom: 4%;
+    width: 112px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    background: var(--mint);
+    transform: rotate(-18deg);
+  }
+
+  .apps {
+    background: var(--surface-raised);
+    border-block: 1px solid var(--line);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .next {
+    display: grid;
+    align-content: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: 2px dashed var(--line);
+    border-radius: var(--radius-md);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .principles li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+  }
+  .principles h3 {
+    margin-bottom: var(--space-2);
+  }
+  .principles p {
+    color: var(--ink-muted);
+  }
+  .check {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--mint);
+    color: var(--ink);
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 1.4fr auto;
+    align-items: end;
+    gap: var(--space-10);
+    padding: 56px;
+    background: var(--bubblegum-soft);
+    border-radius: var(--radius-lg);
+  }
+  .contact-copy {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      padding-top: 48px;
+    }
+    .hero-grid,
+    .contact {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      justify-self: center;
+      width: min(320px, 80%);
+      order: -1;
+    }
+    .grid,
+    .principles {
+      grid-template-columns: 1fr;
+    }
+    .contact {
+      padding: 32px 24px;
+    }
+    .section {
+      padding: 72px 0;
+    }
+  }
+</style>

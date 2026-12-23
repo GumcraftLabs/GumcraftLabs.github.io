@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import { apps, type App } from '../../data/apps';
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+
+const { app } = Astro.props as { app: App };
+---
+
+<Base title={app.name} description={app.summary}>
+  <section class="section">
+    <div class="container layout">
+      <a class="back" href="/#apps">Todas las apps</a>
+      <header class="head">
+        <img class="app-icon" src={app.icon} alt="" width="112" height="112" />
+        <div class="head-copy">
+          <p class="label">{app.platforms.join(' · ')}</p>
+          <h1 class="display">{app.name}</h1>
+          <p class="note">por Gumcraft Labs</p>
+        </div>
+      </header>
+
+      <p class="summary subtitle">{app.summary}</p>
+
+      <div class="cols">
+        <div class="text">
+          {app.description.map((p) => <p>{p}</p>)}
+          <div class="actions">
+            {
+              app.playUrl ? (
+                <a class="btn btn-primary" href={app.playUrl} rel="noopener">
+                  Descargar en Google Play
+                </a>
+              ) : (
+                <p class="soon">Pronto en Google Play.</p>
+              )
+            }
+            {
+              app.privacyUrl && (
+                <a class="btn btn-secondary" href={app.privacyUrl}>
+                  Política de privacidad
+                </a>
+              )
+            }
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="label">Qué hace</h2>
+          <ul>
+            {
+              app.highlights.map((h) => (
+                <li>
+                  <span class="icon" aria-hidden="true">check</span>
+                  {h}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-10);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    justify-self: start;
+    font-weight: 600;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .head-copy {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .app-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: var(--radius-lg);
+  }
+  .summary {
+    max-width: 640px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+  .text {
+    display: grid;
+    gap: var(--space-4);
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-pill);
+    background: var(--mint-soft);
+    color: var(--mint-strong);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .card {
+    padding: var(--space-6);
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  ul {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2);
+  }
+  li .icon {
+    color: var(--mint-strong);
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

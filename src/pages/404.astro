@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Página no encontrada">
+  <section class="section">
+    <div class="container box">
+      <p class="label">Error 404</p>
+      <h1 class="title">Aquí no hay nada.</h1>
+      <p class="lead">La página que buscas no existe o cambió de lugar.</p>
+      <a class="btn btn-primary" href="/">Volver al inicio</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .box {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    min-height: 50vh;
+    align-content: center;
+  }
+</style>
