@@ -40,7 +40,7 @@ const { app } = Astro.props as { app: App };
             }
             {
               app.privacyUrl && (
-                <a class="btn btn-secondary" href={app.privacyUrl}>
+                <a class="btn btn-secondary" href={url(app.privacyUrl)}>
                   Política de privacidad
                 </a>
               )

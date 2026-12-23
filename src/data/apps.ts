@@ -8,6 +8,7 @@ export type App = {
   icon: string;
   // Enlace a la ficha de Google Play. Vacío = no se muestra el botón.
   playUrl: string;
+  // Ruta de la política de privacidad. Google Play pide que sea pública.
   privacyUrl?: string;
 };
 
@@ -31,5 +32,6 @@ export const apps: App[] = [
     platforms: ['Android'],
     icon: '/apps/rep1up/icon.png',
     playUrl: '',
+    privacyUrl: '/apps/rep1up/privacidad/',
   },
 ];

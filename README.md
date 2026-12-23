@@ -31,7 +31,7 @@ public/
 src/
   data/site.ts      lema, descripción, GitHub y correo de contacto
   data/apps.ts      las apps del portafolio
-  layouts/Base.astro
+  layouts/          Base y Policy (políticas de privacidad)
   components/       Header, Footer, AppCard
   pages/            inicio, /apps/<slug>/ y 404
   styles/           tokens de marca y estilos globales
@@ -42,6 +42,7 @@ src/
 1. Copia su ícono a `public/apps/<slug>/icon.png`.
 2. Agrega una entrada en `src/data/apps.ts`. Su página en `/apps/<slug>/` se crea sola.
 3. Cuando esté en Google Play, completa `playUrl`: aparece el botón «Descargar en Google Play».
+4. Su política de privacidad va en `src/pages/apps/<slug>/`: `privacidad.md` (español) y `privacy.md` (inglés), con la misma información en ambos. Actualiza `updated` al cambiarla y completa `privacyUrl` en `src/data/apps.ts`.
 
 ## Publicación
 
