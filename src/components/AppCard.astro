@@ -15,7 +15,10 @@ const { app } = Astro.props;
       <a href={url(`/apps/${app.slug}/`)}>{app.name}</a>
     </h3>
     <p class="summary">{app.summary}</p>
-    <p class="note">por Gumcraft Labs</p>
+    <p class="note">
+      por Gumcraft Labs
+      {app.site && !app.site.live && <span class="chip">Sitio propio, pronto</span>}
+    </p>
   </div>
   <span class="icon go" aria-hidden="true">arrow_forward</span>
 </article>
@@ -70,6 +73,15 @@ const { app } = Astro.props;
   .name a:focus-visible::after {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
+  }
+  .chip {
+    display: inline-block;
+    margin-left: var(--space-2);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--mint-soft);
+    color: var(--mint-strong);
+    font-weight: 600;
   }
   .summary {
     color: var(--ink-muted);

@@ -34,4 +34,27 @@ export const apps: App[] = [
     playUrl: '',
     privacyUrl: '/apps/rep1up/privacidad/',
   },
+  {
+    slug: 'jack45',
+    name: 'Jack45',
+    summary: 'Tu música, sin peso. Un cliente de escritorio para Spotify, liviano y nativo.',
+    description: [
+      'Jack45 es un cliente de escritorio para Spotify escrito en Rust. No usa navegador, WebView ni Electron: abre rápido y gasta poca memoria.',
+      'Trae inicio, búsqueda, tu biblioteca y DJ Jack, que arma sets con tu música y te cuenta qué viene. Está en desarrollo y su código es abierto.',
+    ],
+    highlights: [
+      'Nativo: sin navegador, WebView ni Electron.',
+      'Inicio, búsqueda y toda tu biblioteca.',
+      'DJ Jack: sets armados con tu propia música.',
+      'Mini reproductor siempre visible.',
+      'Teclas multimedia, también desde otras ventanas.',
+      'En español e inglés, con tema claro y oscuro.',
+    ],
+    platforms: ['Windows', 'Linux', 'macOS'],
+    icon: '/apps/jack45/icon.svg',
+    playUrl: '',
+    site: { url: 'https://gumcraftlabs.github.io/jack45/', live: false },
+    repoUrl: 'https://github.com/GumcraftLabs/jack45',
+    disclaimer: 'Requiere Spotify Premium. Jack45 es independiente y no está afiliado a Spotify.',
+  },
 ];

@@ -34,18 +34,38 @@ const { app } = Astro.props as { app: App };
                 <a class="btn btn-primary" href={app.playUrl} rel="noopener">
                   Descargar en Google Play
                 </a>
-              ) : (
+              ) : app.site?.live ? (
+                <a class="btn btn-primary" href={app.site.url} rel="noopener">
+                  Visitar el sitio de {app.name}
+                </a>
+              ) : app.platforms.includes('Android') ? (
                 <p class="soon">Pronto en Google Play.</p>
+              ) : null
+            }
+            {
+              app.repoUrl && (
+                <a class="btn btn-secondary" href={app.repoUrl} rel="noopener">
+                  Ver el código
+                </a>
               )
             }
             {
               app.privacyUrl && (
-                <a class="btn btn-secondary" href={url(app.privacyUrl)}>
+                <a class="btn btn-secondary" href={app.privacyUrl}>
                   Política de privacidad
                 </a>
               )
             }
           </div>
+          {
+            app.site && !app.site.live && (
+              <p class="soon-site">
+                <span class="soon">Pronto</span>
+                Su sitio estará en <strong>{app.site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</strong>
+              </p>
+            )
+          }
+          {app.disclaimer && <p class="note">{app.disclaimer}</p>}
         </div>
         <div class="card">
           <h2 class="label">Qué hace</h2>
@@ -124,6 +144,19 @@ const { app } = Astro.props as { app: App };
     color: var(--mint-strong);
     font-weight: 600;
     font-size: 16px;
+  }
+  .soon-site {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--ink-muted);
+  }
+  .soon-site strong {
+    color: var(--ink);
+    font-weight: 600;
   }
   .card {
     padding: var(--space-6);
