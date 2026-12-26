@@ -53,7 +53,7 @@ export const apps: App[] = [
     platforms: ['Windows', 'Linux', 'macOS'],
     icon: '/apps/jack45/icon.svg',
     playUrl: '',
-    site: { url: 'https://gumcraftlabs.github.io/jack45/', live: false },
+    site: { url: 'https://gumcraftlabs.github.io/jack45/', live: true },
     repoUrl: 'https://github.com/GumcraftLabs/jack45',
     disclaimer: 'Requiere Spotify Premium. Jack45 es independiente y no está afiliado a Spotify.',
   },
